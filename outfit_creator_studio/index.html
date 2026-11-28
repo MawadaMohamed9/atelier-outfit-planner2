@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create, style and share your own fashion looks." />
+  <title>Atelier — Outfit Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html" aria-label="Atelier home">
+        <span class="brand-mark">a.</span>
+        <span><strong>atelier</strong><small>STYLE YOUR STORY</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../home/index.html" class="nav-link"><span class="nav-icon">⌂</span> Home & Community</a>
+        <a href="../my_digital_wardrobe/index.html" class="nav-link"><span class="nav-icon">▦</span> My Wardrobe</a>
+        <a href="../outfit_creator_studio/index.html" class="nav-link active"><span class="nav-icon">✳</span> Outfit
+          Creator</a>
+        <a href="../clothing_swap/index.html" class="nav-link"><span class="nav-icon">⇄</span> Clothing Swap</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark">✦</span>
+        <p>Your style is your story.</p>
+        <small>Create something that feels like you.</small>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar">S</div>
+        <div><strong>Style Studio</strong><small>Personal workspace</small></div>
+        <button class="more-btn" aria-label="More options">···</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Outfit Creator</strong></div>
+        <div class="top-actions">
+          <span class="saved-indicator" id="savedIndicator">● All changes saved locally</span>
+          <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+          <div class="avatar top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">THE CREATIVE CORNER</p>
+          <h1>Outfit <em>Creator</em></h1>
+          <p class="page-subtitle">Mix pieces, play with ideas, and create a look that tells your story.</p>
+        </div>
+        <button class="button button-dark" id="newDesignButton"><span>＋</span> New design</button>
+      </section>
+
+      <section class="studio-layout">
+        <aside class="library-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR COLLECTION</p>
+              <h2>My wardrobe</h2>
+            </div>
+            <button class="text-button" id="addItemButton">＋ Add item</button>
+          </div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input type="search" id="wardrobeSearch" placeholder="Search your pieces..." />
+          </label>
+          <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="All">All <span id="allCount">0</span></button>
+            <button class="category-tab" data-category="Tops">Tops</button>
+            <button class="category-tab" data-category="Bottoms">Bottoms</button>
+            <button class="category-tab" data-category="Dresses">Dresses</button>
+            <button class="category-tab" data-category="Outerwear">Outerwear</button>
+            <button class="category-tab" data-category="Accessories">Accessories</button>
+            <button class="category-tab" data-category="Shoes">Shoes</button>
+          </div>
+          <div class="wardrobe-grid" id="wardrobeGrid"></div>
+          <p class="library-hint">Select a piece to add it to your canvas.</p>
+        </aside>
+
+        <section class="canvas-column">
+          <div class="canvas-toolbar">
+            <div><span class="live-dot"></span><span>DESIGN CANVAS</span></div>
+            <div class="canvas-actions">
+              <button class="small-icon-button" id="undoButton" title="Remove last added piece"
+                aria-label="Undo">↶</button>
+              <button class="small-icon-button" id="clearCanvasButton" title="Clear canvas"
+                aria-label="Clear canvas">⌫</button>
+            </div>
+          </div>
+
+          <div class="design-canvas theme-paper" id="designCanvas">
+            <div class="canvas-decoration decor-one"></div>
+            <div class="canvas-decoration decor-two"></div>
+            <div class="canvas-topline"><span>ATELIER / LOOKBOOK</span><span id="canvasDate"></span></div>
+            <div class="canvas-title" id="canvasTitleDisplay">The everyday edit<span>01</span></div>
+            <div class="canvas-subtitle" id="canvasSubtitleDisplay">A little comfort, a little confidence.</div>
+            <div class="canvas-items" id="canvasItems">
+              <div class="empty-canvas" id="emptyCanvas">
+                <div class="empty-icon">YOUR CANVAS</div>
+                <strong>Your canvas is waiting</strong>
+                <span>Choose pieces from your wardrobe to start styling.</span>
+              </div>
+            </div>
+            <div class="canvas-footer"><span>STYLE IS PERSONAL.</span><span>MADE WITH ATELIER ✦</span></div>
+          </div>
+
+          <div class="canvas-bottom">
+            <span><strong id="pieceCount">0</strong> pieces in this look</span>
+            <button class="text-button" id="removeSelectedButton">Remove selected piece</button>
+          </div>
+        </section>
+
+        <aside class="settings-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MAKE IT YOURS</p>
+              <h2>Design details</h2>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="outfitName">Outfit name</label>
+            <input class="field" id="outfitName" maxlength="42" value="The everyday edit" />
+          </div>
+          <div class="form-group">
+            <label for="outfitDescription">A little description</label>
+            <textarea class="field textarea" id="outfitDescription" maxlength="120" rows="3"
+              placeholder="What's the mood behind this look?">A little comfort, a little confidence.</textarea>
+          </div>
+
+          <div class="setting-divider"></div>
+          <div class="setting-heading"><strong>Canvas mood</strong><span>Choose a background</span></div>
+          <div class="theme-options" id="themeOptions">
+            <button class="theme-swatch selected" data-theme="paper" aria-label="Warm paper background"><span
+                class="swatch-paper"></span></button>
+            <button class="theme-swatch" data-theme="sage" aria-label="Sage background"><span
+                class="swatch-sage"></span></button>
+            <button class="theme-swatch" data-theme="rose" aria-label="Rose background"><span
+                class="swatch-rose"></span></button>
+            <button class="theme-swatch" data-theme="dark" aria-label="Dark background"><span
+                class="swatch-dark"></span></button>
+          </div>
+
+          <div class="setting-divider"></div>
+          <div class="setting-heading"><strong>Who is this look for?</strong><span>Optional</span></div>
+          <div class="audience-options">
+            <label><input type="radio" name="audience" value="myself" checked> <span>For myself</span></label>
+            <label><input type="radio" name="audience" value="someone"> <span>For someone else</span></label>
+          </div>
+          <div class="form-group hidden" id="recipientGroup">
+            <label for="recipientName">Designing for</label>
+            <input class="field" id="recipientName" maxlength="40" placeholder="Enter a name or username" />
+          </div>
+
+          <div class="setting-divider"></div>
+          <div class="form-group">
+            <label for="visibility">Sharing</label>
+            <select class="field" id="visibility">
+              <option value="public">Share with the community</option>
+              <option value="private">Keep it private</option>
+            </select>
+          </div>
+          <div class="button-stack">
+            <button class="button button-outline" id="saveButton">♡ Save outfit</button>
+            <button class="button button-dark" id="publishButton">Publish design <span>↗</span></button>
+          </div>
+          <p class="privacy-note">Your designs are saved in this browser for this front-end demo.</p>
+        </aside>
+      </section>
+
+      <section class="saved-section panel">
+        <div class="panel-heading saved-heading">
+          <div>
+            <p class="eyebrow">YOUR LOOKBOOK</p>
+            <h2>Saved outfits</h2>
+          </div>
+          <span class="saved-count" id="savedCount">0 designs</span>
+        </div>
+        <div class="saved-outfits-grid" id="savedOutfitsGrid">
+          <div class="saved-empty">Your saved looks will appear here.</div>
+        </div>
+      </section>
+
+      <footer class="page-footer">ATELIER — A SPACE TO EXPLORE YOUR PERSONAL STYLE</footer>
+    </main>
+  </div>
+
+  <input type="file" id="imageUpload" accept="image/*" hidden />
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="helpModal">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">QUICK GUIDE</p>
+      <h2>Make a look of your own</h2>
+      <ol>
+        <li>Choose an item from <strong>My wardrobe</strong> to place it on the canvas.</li>
+        <li>Drag pieces around to arrange your look. Select a piece to remove it.</li>
+        <li>Change the canvas mood and add a title or description.</li>
+        <li>Save your outfit or publish it to the community feed.</li>
+      </ol>
+      <p class="modal-footnote">This demo uses browser storage. Other pages can read the saved outfit and community data
+        using the shared keys documented in the JavaScript file.</p>
+      <button class="button button-dark full-width" data-close-modal>Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

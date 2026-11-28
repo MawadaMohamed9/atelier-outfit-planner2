@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover outfit ideas and share your personal style on Atelier.">
+  <title>Atelier — Home & Style Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">a.</span>
+        <span><strong>atelier</strong><small>STYLE YOUR STORY</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active"><span class="nav-icon">⌂</span> Home & Community</a>
+        <a href="../my_digital_wardrobe/index.html" class="nav-link"><span class="nav-icon">▦</span> My Wardrobe</a>
+        <a href="../outfit_creator_studio/index.html" class="nav-link"><span class="nav-icon">✳</span> Outfit
+          Creator</a>
+        <a href="../clothing_swap/index.html" class="nav-link"><span class="nav-icon">⇄</span> Clothing Swap</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark">✦</span>
+        <p>Your style is your story.</p>
+        <small>Find inspiration. Create. Share.</small>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar">S</div>
+        <div><strong>Style Studio</strong><small>Personal workspace</small></div>
+        <button class="more-btn" aria-label="More options">···</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Home & Community</strong></div>
+        <div class="top-actions">
+          <span class="welcome-note">A little inspiration for today</span>
+          <div class="avatar top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">WELCOME TO YOUR STYLE SPACE</p>
+          <h1>Get inspired.<br><em>Dress like you.</em></h1>
+          <p class="hero-description">A community for outfit lovers, creative minds, and everyday style stories.</p>
+          <a class="button button-dark" href="../outfit_creator_studio/index.html">Create an outfit <span>↗</span></a>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85"
+            alt="Fashion editorial outfit inspiration">
+          <div class="hero-image-label"><span>THE STYLE EDIT</span><strong>Find your next look.</strong></div>
+        </div>
+        <div class="hero-stamp">STYLE<br>IS<br>PERSONAL <span>✳</span></div>
+      </section>
+
+      <section class="category-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE YOUR MOOD</p>
+            <h2>Find your style</h2>
+          </div>
+          <button class="plain-link" id="showAllCategories">Explore all <span>→</span></button>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <button class="category-card" data-filter="Casual">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=650&q=80"
+              alt="Casual fashion outfits">
+            <span class="category-overlay"><strong>Casual</strong><small>Everyday essentials</small></span>
+          </button>
+          <button class="category-card" data-filter="Formal">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=650&q=80"
+              alt="Formal fashion clothing">
+            <span class="category-overlay"><strong>Formal</strong><small>Polished & timeless</small></span>
+          </button>
+          <button class="category-card" data-filter="Modest">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=650&q=80"
+              alt="Modest fashion styling">
+            <span class="category-overlay"><strong>Modest</strong><small>Elegant your way</small></span>
+          </button>
+          <button class="category-card" data-filter="Accessories">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=650&q=80"
+              alt="Fashion accessories and clothing details">
+            <span class="category-overlay"><strong>Accessories</strong><small>The finishing touch</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="community-section" id="community">
+        <div class="section-heading community-heading">
+          <div>
+            <p class="eyebrow">FROM OUR COMMUNITY</p>
+            <h2>Style inspiration</h2>
+            <p class="section-subtitle">Real ideas, fresh combinations, and looks worth saving.</p>
+          </div>
+          <div class="feed-tools">
+            <label class="search-box"><span>⌕</span><input type="search" id="feedSearch"
+                placeholder="Search looks or creators..." aria-label="Search looks or creators"></label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort posts">
+              <option value="recent">Most recent</option>
+              <option value="popular">Most liked</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row" id="feedFilters">
+          <button class="filter-chip active" data-filter="All">For you</button>
+          <button class="filter-chip" data-filter="Casual">Casual</button>
+          <button class="filter-chip" data-filter="Formal">Formal</button>
+          <button class="filter-chip" data-filter="Modest">Modest</button>
+          <button class="filter-chip" data-filter="Accessories">Accessories</button>
+          <button class="filter-chip" data-filter="Saved">Saved by me</button>
+        </div>
+
+        <div class="feed-grid" id="feedGrid"></div>
+        <div class="feed-empty hidden" id="feedEmpty">
+          <span>✳</span><strong>No looks found</strong>
+          <p>Try another search or choose a different category.</p>
+          <button class="button button-outline" id="resetFeed">Show all looks</button>
+        </div>
+        <div class="load-more-wrap"><button class="button button-outline" id="loadMoreButton">Load more
+            inspiration</button></div>
+      </section>
+
+      <section class="creator-banner">
+        <div>
+          <p class="eyebrow">YOUR TURN TO CREATE</p>
+          <h2>Have a look in mind?</h2>
+          <p>Bring your pieces together and share your own styling ideas with the community.</p>
+        </div>
+        <a href="../outfit_creator_studio/index.html" class="button button-light">Open Design Studio <span>↗</span></a>
+      </section>
+
+      <footer class="page-footer">ATELIER — A SPACE TO EXPLORE YOUR PERSONAL STYLE</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="commentsModal">
+    <section class="comments-modal" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+      <button class="modal-close" id="closeComments" aria-label="Close comments">×</button>
+      <p class="eyebrow">COMMUNITY CONVERSATION</p>
+      <h2 id="commentsTitle">Comments</h2>
+      <div class="comments-list" id="commentsList"></div>
+      <form id="commentForm" class="comment-form">
+        <input type="text" id="commentInput" maxlength="240" placeholder="Write a kind comment..." required>
+        <button class="button button-dark" type="submit">Post</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

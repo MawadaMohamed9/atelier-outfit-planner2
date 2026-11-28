@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize your clothes in your personal digital wardrobe.">
+  <title>Atelier — My Digital Wardrobe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">a.</span>
+        <span><strong>atelier</strong><small>STYLE YOUR STORY</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../home/index.html" class="nav-link"><span class="nav-icon">⌂</span> Home & Community</a>
+        <a href="index.html" class="nav-link active"><span class="nav-icon">▦</span> My Wardrobe</a>
+        <a href="../outfit_creator_studio/index.html" class="nav-link"><span class="nav-icon">✳</span> Outfit Creator</a>
+        <a href="../clothing_swap/index.html" class="nav-link"><span class="nav-icon">⇄</span> Clothing Swap</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark">✦</span>
+        <p>A closet full of possibilities.</p>
+        <small>Keep your pieces organized and make getting dressed easier.</small>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar">S</div>
+        <div><strong>Style Studio</strong><small>Personal workspace</small></div>
+        <button class="more-btn" aria-label="More options">···</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>My Wardrobe</strong></div>
+        <div class="top-actions">
+          <span class="saved-indicator" id="savedIndicator">● All changes saved locally</span>
+          <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+          <div class="avatar top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL CLOSET</p>
+          <h1>My Digital <em>Wardrobe</em></h1>
+          <p class="page-subtitle">Every piece in one place. Find it, style it, make it yours.</p>
+        </div>
+        <button class="button button-dark" id="addItemButton"><span>＋</span> Add new item</button>
+      </section>
+
+      <section class="stats-row" aria-label="Wardrobe summary">
+        <article class="stat-card">
+          <span class="stat-icon">▤</span>
+          <div><strong id="totalCount">0</strong><small>Total pieces</small></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">◈</span>
+          <div><strong id="clothingCount">0</strong><small>Clothing items</small></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">✧</span>
+          <div><strong id="accessoryCount">0</strong><small>Accessories</small></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">♡</span>
+          <div><strong id="favoriteCount">0</strong><small>Favorites</small></div>
+        </article>
+      </section>
+
+      <section class="wardrobe-layout">
+        <aside class="filter-panel panel">
+          <div class="filter-title">
+            <div><p class="eyebrow">ORGANIZE YOUR CLOSET</p><h2>Filters</h2></div>
+            <button class="clear-filters" id="clearFilters">Clear all</button>
+          </div>
+
+          <label class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Search your wardrobe...">
+          </label>
+
+          <div class="filter-group">
+            <h3>Style category</h3>
+            <label class="filter-option"><input type="radio" name="styleFilter" value="All" checked><span>All styles</span><small id="styleAllCount">0</small></label>
+            <label class="filter-option"><input type="radio" name="styleFilter" value="Casual"><span>Casual wear</span></label>
+            <label class="filter-option"><input type="radio" name="styleFilter" value="Formal"><span>Formal wear</span></label>
+            <label class="filter-option"><input type="radio" name="styleFilter" value="Modest"><span>Modest wear</span></label>
+            <label class="filter-option"><input type="radio" name="styleFilter" value="Accessories"><span>Accessories</span></label>
+          </div>
+
+          <div class="filter-divider"></div>
+
+          <div class="filter-group">
+            <h3>Clothing type</h3>
+            <select class="field" id="typeFilter">
+              <option value="All">All types</option>
+              <option value="Tops">Tops</option>
+              <option value="Bottoms">Bottoms</option>
+              <option value="Dresses">Dresses</option>
+              <option value="Outerwear">Outerwear</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Shoes">Shoes</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h3>Color</h3>
+            <select class="field" id="colorFilter">
+              <option value="All">All colors</option>
+              <option>Black</option><option>White</option><option>Ivory</option>
+              <option>Beige</option><option>Brown</option><option>Blue</option>
+              <option>Grey</option><option>Pink</option><option>Red</option>
+              <option>Green</option><option>Other</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h3>Season</h3>
+            <select class="field" id="seasonFilter">
+              <option value="All">All seasons</option>
+              <option>Spring</option><option>Summer</option><option>Autumn</option>
+              <option>Winter</option><option>All season</option>
+            </select>
+          </div>
+
+          <div class="filter-tip">
+            <span>✦</span>
+            <p>Little styling tip</p>
+            <small>Organizing pieces by color makes it easier to build outfits that work together.</small>
+          </div>
+        </aside>
+
+        <section class="closet-content">
+          <div class="closet-toolbar">
+            <div>
+              <p class="eyebrow">THE COLLECTION</p>
+              <h2>All your pieces <span id="visibleCount">(0)</span></h2>
+            </div>
+            <div class="toolbar-actions">
+              <select class="field sort-select" id="sortSelect" aria-label="Sort wardrobe">
+                <option value="newest">Recently added</option>
+                <option value="name">Name: A to Z</option>
+                <option value="category">Clothing type</option>
+                <option value="favorites">Favorites first</option>
+              </select>
+              <div class="view-toggle" aria-label="View mode">
+                <button class="view-button active" data-view="grid" title="Grid view">▦</button>
+                <button class="view-button" data-view="list" title="List view">☷</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-categories" id="quickCategories">
+            <button class="quick-chip active" data-quick="All">All pieces</button>
+            <button class="quick-chip" data-quick="Tops">Tops</button>
+            <button class="quick-chip" data-quick="Bottoms">Bottoms</button>
+            <button class="quick-chip" data-quick="Dresses">Dresses</button>
+            <button class="quick-chip" data-quick="Outerwear">Outerwear</button>
+            <button class="quick-chip" data-quick="Accessories">Accessories</button>
+            <button class="quick-chip" data-quick="Shoes">Shoes</button>
+          </div>
+
+          <div class="wardrobe-grid" id="wardrobeGrid"></div>
+          <div class="results-footer"><span id="resultsMessage">Showing all pieces</span><span>ATELIER DIGITAL CLOSET ✦</span></div>
+        </section>
+      </section>
+      <footer class="page-footer">ATELIER — A SPACE TO EXPLORE YOUR PERSONAL STYLE</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="itemModal">
+    <form class="modal item-modal" id="itemForm">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow" id="modalEyebrow">GROW YOUR COLLECTION</p>
+      <h2 id="modalTitle">Add a new piece</h2>
+      <p class="modal-subtitle">Add a photo and a few details to keep your closet organized.</p>
+
+      <div class="image-upload-area" id="imageUploadArea">
+        <img id="imagePreview" alt="Selected clothing preview" class="hidden">
+        <div id="uploadPlaceholder"><span>＋</span><strong>Upload item photo</strong><small>JPG, PNG or WEBP · Up to 2 MB</small></div>
+        <input type="file" id="itemImage" accept="image/*" hidden>
+        <button type="button" class="upload-trigger" id="chooseImageButton">Choose image</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="itemName">Item name <b>*</b></label>
+          <input class="field" id="itemName" maxlength="50" placeholder="e.g. Beige linen shirt" required>
+        </div>
+        <div class="form-group">
+          <label for="itemType">Clothing type <b>*</b></label>
+          <select class="field" id="itemType" required>
+            <option value="">Choose type</option>
+            <option>Tops</option><option>Bottoms</option><option>Dresses</option>
+            <option>Outerwear</option><option>Accessories</option><option>Shoes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemStyle">Style category <b>*</b></label>
+          <select class="field" id="itemStyle" required>
+            <option value="">Choose style</option>
+            <option>Casual</option><option>Formal</option><option>Modest</option><option>Accessories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemColor">Color</label>
+          <select class="field" id="itemColor">
+            <option value="">Choose color</option>
+            <option>Black</option><option>White</option><option>Ivory</option><option>Beige</option>
+            <option>Brown</option><option>Blue</option><option>Grey</option><option>Pink</option>
+            <option>Red</option><option>Green</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemSeason">Season</label>
+          <select class="field" id="itemSeason">
+            <option value="">Choose season</option>
+            <option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option><option>All season</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="itemNotes">Notes <span>(optional)</span></label>
+          <textarea class="field textarea" id="itemNotes" rows="2" maxlength="180" placeholder="Fabric, occasion, styling notes..."></textarea>
+        </div>
+      </div>
+      <label class="favorite-check"><input type="checkbox" id="itemFavorite"><span>♡ Add to my favorites</span></label>
+      <div class="modal-actions">
+        <button type="button" class="button button-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="button button-dark" id="submitItemButton">Save item</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="helpModal">
+    <div class="modal help-modal">
+      <button class="modal-close" data-close-help aria-label="Close">×</button>
+      <p class="eyebrow">YOUR DIGITAL CLOSET</p>
+      <h2>Keep your wardrobe in order</h2>
+      <ol>
+        <li>Add a clothing photo and fill in its details.</li>
+        <li>Use style, type, color and season filters to find a piece.</li>
+        <li>Edit an item whenever its details change, or remove it if you no longer own it.</li>
+        <li>Your wardrobe is shared with Outfit Creator through the <code>wardrobeItems</code> Local Storage key.</li>
+      </ol>
+      <p class="modal-footnote">This is a front-end demo. Data is saved in this browser only.</p>
+      <button class="button button-dark full-width" data-close-help>Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

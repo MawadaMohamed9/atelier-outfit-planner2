@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Discover new clothing and accessories purchased within the last 24 hours, with invoice review.">
+  <title>Atelier — Clothing & Accessories Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html"><span class="brand-mark">a.</span><span><strong>atelier</strong><small>STYLE
+            YOUR STORY</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../home/index.html" class="nav-link"><span class="nav-icon">⌂</span> Home & Community</a>
+        <a href="../my_digital_wardrobe/index.html" class="nav-link"><span class="nav-icon">▦</span> My Wardrobe</a>
+        <a href="../outfit_creator_studio/index.html" class="nav-link"><span class="nav-icon">✳</span> Outfit
+          Creator</a>
+        <a href="index.html" class="nav-link active"><span class="nav-icon">⇄</span> Clothing Swap</a>
+      </nav>
+      <div class="sidebar-note"><span class="note-spark">✦</span>
+        <p>Good style goes around.</p><small>Exchange brand-new pieces and discover something you'll love.</small>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar">S</div>
+        <div><strong>Style Studio</strong><small>Personal workspace</small></div><button class="more-btn"
+          aria-label="More options">···</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Clothing & Accessories Swap</strong></div>
+        <div class="top-actions"><span class="saved-indicator" id="savedIndicator">● All changes saved
+            locally</span><button class="button button-outline" id="reviewButton" type="button">Review
+            receipts</button><button class="icon-button" id="helpButton" aria-label="How swapping works">?</button>
+          <div class="avatar top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">THE CIRCULAR STYLE CLUB</p>
+          <h1>Clothing & <em>Accessories Swap</em></h1>
+          <p class="page-subtitle">Refresh your wardrobe with brand-new pieces purchased within the last 24 hours, with
+            invoice proof.</p>
+        </div>
+        <button class="button button-dark" id="openAdd"><span>＋</span> List an item</button>
+      </section>
+
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">SWAP • SHARE • REPEAT</p>
+          <h2>A fresh look<br><em>starts with a swap.</em></h2>
+          <p>Trade the pieces sitting in your closet for something that feels like you. Every swap is a little win for
+            your style and the planet.</p><button class="button button-light" id="browseButton">Explore the collection
+            <span>↓</span></button>
+        </div>
+        <div class="hero-photo"><img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85"
+            alt="Friends exploring a curated clothing collection"></div>
+        <div class="hero-stamp">NEW<br><b>24H</b><br>VERIFIED</div>
+      </section>
+
+      <section class="stats-row" aria-label="Swap community stats">
+        <div class="stat"><span class="stat-icon">♧</span>
+          <div><strong id="statItems">0</strong><small>Pieces available</small></div>
+        </div>
+        <div class="stat"><span class="stat-icon">♡</span>
+          <div><strong id="statSaved">0</strong><small>Your saved pieces</small></div>
+        </div>
+        <div class="stat"><span class="stat-icon">✦</span>
+          <div><strong>One</strong><small>Planet to share</small></div>
+        </div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+            <h2>The swap edit <span id="resultCount">(0)</span></h2>
+            <p class="section-subtitle">New pieces purchased within 24 hours, with an approved invoice.</p>
+          </div><button class="text-button" id="savedOnly">♡ Saved items <span id="savedOnlyCount">0</span></button>
+        </div>
+        <div class="filter-bar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search"
+              placeholder="Search pieces, colors, styles..." aria-label="Search listings"></label>
+          <select class="field" id="categoryFilter" aria-label="Filter category">
+            <option value="All">All categories</option>
+            <option>Clothing</option>
+            <option>Accessories</option>
+            <option>Shoes</option>
+            <option>Bags</option>
+          </select>
+          <select class="field" id="sizeFilter" aria-label="Filter size">
+            <option value="All">All sizes</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>One size</option>
+          </select>
+          <select class="field" id="conditionFilter" aria-label="Filter condition">
+            <option value="All">Any condition</option>
+            <option>New with tags</option>
+          </select>
+          <select class="field sort-select" id="sortFilter" aria-label="Sort listings">
+            <option value="newest">Recently listed</option>
+            <option value="name">Name: A to Z</option>
+            <option value="favorites">Most saved</option>
+          </select>
+        </div>
+        <div class="category-chips" id="categoryChips"><button class="chip active" data-category="All">All
+            pieces</button><button class="chip" data-category="Clothing">Clothing</button><button class="chip"
+            data-category="Accessories">Accessories</button><button class="chip"
+            data-category="Bags">Bags</button><button class="chip" data-category="Shoes">Shoes</button></div>
+        <p class="field-help">Sample cards are illustrative demo entries. Your own listing must pass the 24-hour date
+          check and invoice review.</p>
+        <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState"><span>✧</span>
+          <h3>No pieces found</h3>
+          <p>Try changing your filters, or be the first to list something lovely.</p><button
+            class="button button-outline" id="emptyAdd">List an item</button>
+        </div>
+      </section>
+      <section class="how panel">
+        <div>
+          <p class="eyebrow">A LITTLE GUIDE</p>
+          <h2>How does swapping work?</h2>
+        </div>
+        <div class="steps">
+          <article><span>01</span>
+            <h3>Find your piece</h3>
+            <p>Browse the edit and save anything that catches your eye.</p>
+          </article>
+          <article><span>02</span>
+            <h3>Make an offer</h3>
+            <p>Tell the owner what you'd love to exchange it for.</p>
+          </article>
+          <article><span>03</span>
+            <h3>Make it happen</h3>
+            <p>Connect, agree on the details, and give your pieces a new life.</p>
+          </article>
+        </div>
+      </section>
+      <footer class="page-footer">ATELIER — A SPACE TO EXPLORE YOUR PERSONAL STYLE</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="listingModal" role="dialog" aria-modal="true"
+    aria-labelledby="listingModalTitle">
+    <form class="modal" id="listingForm"><button type="button" class="modal-close" data-close
+        aria-label="Close">×</button>
+      <p class="eyebrow">PASS IT ON</p>
+      <h2 id="listingModalTitle">List a piece to swap</h2>
+      <p class="modal-subtitle">Add a few details so the community can fall in love with it.</p>
+      <label class="upload-box" for="photoInput"><img id="photoPreview" class="hidden" alt="Your item preview"><span
+          id="uploadPrompt"><b>＋</b><strong>Add a product photo</strong><small>JPG, PNG or WEBP · up to 2
+            MB</small></span><input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden></label>
+      <div class="form-grid"><label class="full">Item name *<input class="field" id="itemName" maxlength="55" required
+            placeholder="e.g. Vintage leather shoulder bag"></label>
+        <label>Category *<select class="field" id="itemCategory" required>
+            <option>Clothing</option>
+            <option>Accessories</option>
+            <option>Bags</option>
+            <option>Shoes</option>
+          </select></label>
+        <label>Size<select class="field" id="itemSize">
+            <option>One size</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select></label>
+        <label>Condition<select class="field" id="itemCondition">
+            <option>New with tags</option>
+          </select></label>
+        <label class="full">Purchase date & time *<input class="field" id="purchaseDate" type="datetime-local"
+            required><small class="field-help">The item must have been purchased within the last 24
+            hours.</small></label>
+        <label class="full receipt-upload">Purchase invoice *<input class="field" id="receiptInput" type="file"
+            accept="image/png,image/jpeg,image/webp,application/pdf" required><small id="receiptStatus"
+            class="field-help">Attach a clear invoice image or PDF (max 2 MB).</small></label>
+        <label>Color<input class="field" id="itemColor" maxlength="24" placeholder="e.g. Chocolate brown"></label>
+        <label class="full">What would you like in exchange? *<input class="field" id="itemWanted" required
+            maxlength="100" placeholder="e.g. A small everyday bag or open to offers"></label>
+        <label class="full">Your contact / username *<input class="field" id="itemContact" required maxlength="50"
+            placeholder="@yourusername"></label>
+        <label class="full">A little note (optional)<textarea class="field textarea" id="itemNote" rows="2"
+            maxlength="180" placeholder="Tell us about the piece..."></textarea></label>
+      </div><button class="button button-dark submit-button" type="submit">Submit for review <span>↗</span></button>
+      <p class="privacy-note">A photo and invoice are required. Your item appears only after review approval and while
+        its purchase time is still within the last 24 hours.</p>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal"><button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">ADMIN REVIEW</p>
+      <h2 id="reviewTitle">Invoice submissions</h2>
+      <p class="modal-subtitle">Review each submitted invoice before making the item available for swapping.</p>
+      <div id="reviewQueue"></div>
+      <p class="privacy-note">Prototype review controls are local to this browser and are not a secure admin system.</p>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal detail-modal"><button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="offerModal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+    <form class="modal" id="offerForm"><button type="button" class="modal-close" data-close
+        aria-label="Close">×</button>
+      <p class="eyebrow">START A CONVERSATION</p>
+      <h2 id="offerTitle">Make a swap offer</h2>
+      <p class="modal-subtitle" id="offerFor"></p><input type="hidden" id="offerListingId"><label>Your offer<input
+          class="field" id="offerItem" required maxlength="100"
+          placeholder="What would you like to exchange?"></label><label>Message<textarea class="field textarea"
+          id="offerMessage" rows="3" maxlength="240"
+          placeholder="Hi! I'd love to swap..."></textarea></label><label>Your contact<input class="field"
+          id="offerContact" required maxlength="50" placeholder="@yourusername or email"></label><button
+        class="button button-dark submit-button" type="submit">Send swap request ↗</button>
+      <p class="privacy-note">Demo mode: your request is saved locally; no message is sent externally.</p>
+    </form>
+  </div>
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true">
+    <div class="modal"><button type="button" class="modal-close" data-close>×</button>
+      <p class="eyebrow">QUICK GUIDE</p>
+      <h2>Swap with confidence</h2>
+      <ol class="guide-list">
+        <li>Use the filters to find a category, size, or condition.</li>
+        <li>Open a card to see its details and the owner's contact.</li>
+        <li>Choose “Make an offer” to save a swap request in this demo.</li>
+        <li>Use “List an item” to add your own piece. Your listings stay in this browser.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
